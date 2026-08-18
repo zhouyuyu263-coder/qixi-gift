@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Happy Qixi, Puppy ♡</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #0b1026, #24133f, #4b1f4f);
+      color: white;
+      font-family: Georgia, serif;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      padding: 40px 20px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      animation: pageIn 1s ease-out;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 20px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: white;
+      color: #4b1f4f;
+      font-size: 16px;
+      font-family: Georgia, serif;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 18px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Page 1 */
+
+    .opening-symbol {
+      font-size: 55px;
+      margin: 25px;
+      animation: softFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes softFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* Quiz */
+
+    .question {
+      max-width: 520px;
+      width: 100%;
+    }
+
+    .question p {
+      margin-bottom: 20px;
+    }
+
+    .answer-button {
+      display: block;
+      width: 90%;
+      max-width: 430px;
+      margin: 12px auto;
+    }
+
+    .feedback {
+      min-height: 35px;
+      margin: 20px 0;
+      font-size: 18px;
+    }
+
+    /* Final page */
+
+    .bouquet {
+      position: relative;
+      width: 320px;
+      height: 280px;
+      margin: 0 auto 10px;
+    }
+
+    .flower {
+      position: absolute;
+      animation: bloom 1s ease-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes bloom {
+      from {
+        transform: scale(0);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    #finalMessage {
+      display: none;
+      max-width: 520px;
+      animation: finalReveal 2s ease-out;
+    }
+
+    .final-heart {
+      font-size: 65px;
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+
+    #finalMessage h2 {
+      font-size: 34px;
+      margin: 18px 0;
+    }
+
+    .final-text {
+      max-width: 520px;
+    }
+
+    .small-message {
+      font-size: 16px;
+      opacity: 0.65;
+      margin-top: 25px;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    @keyframes finalReveal {
+      from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Stars */
+
+    .star {
+      position: fixed;
+      top: -20px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      animation: fall 5s linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(180deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      h1 {
+        font-size: 34px;
+      }
+
+      h2 {
+        font-size: 25px;
+      }
+
+      p {
+        font-size: 18px;
+      }
+
+      .bouquet {
+        transform: scale(0.85);
+        margin-top: -15px;
+        margin-bottom: -20px;
+      }
+
+      .answer-button {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- PAGE 1 : COVER -->
+
+  <section id="page1" class="page active">
+
+    <h1>Happy Qixi, Puppy ♡</h1>
+
+    <p>A little gift I made for you.</p>
+
+    <div class="opening-symbol">♡</div>
+
+    <button onclick="openGift()">
+      Open my gift
+    </button>
+
+  </section>
+
+
+  <!-- PAGE 2 : QUESTION 1 -->
+
+  <section id="page2" class="page">
+
+    <div class="question">
+
+      <h2>How well do you know RuiRui? ♡</h2>
+
+      <p>
+        What do you think RuiRui prepared for you?
+      </p>
+
+      <button class="answer-button" onclick="answer1(1)">
+        🌹 A bouquet of roses
+      </button>
+
+      <button class="answer-button" onclick="answer1(2)">
+        💌 A love letter
+      </button>
+
+      <button class="answer-button" onclick="answer1(3)">
+        💻 A little piece of code
+      </button>
+
+      <button class="answer-button" onclick="answer1(4)">
+        ✨ Something completely unexpected
+      </button>
+
+      <p id="result1" class="feedback"></p>
+
+    </div>
+
+  </section>
+
+
+  <!-- PAGE 3 : QUESTION 2 -->
+
+  <section id="page3" class="page">
+
+    <div class="question">
+
+      <h2>A little closer... ♡</h2>
+
+      <p>
+        What do you think is hiding inside?
+      </p>
+
+      <button class="answer-button" onclick="answer2(1)">
+        🌹 A bouquet of roses
+      </button>
+
+      <button class="answer-button" onclick="answer2(2)">
+        ⭐ A little starry sky
+      </button>
+
+      <button class="answer-button" onclick="answer2(3)">
+        🐶 A secret message from RuiRui
+      </button>
+
+      <button class="answer-button" onclick="answer2(4)">
+        🎀 All of them
+      </button>
+
+      <p id="result2" class="feedback"></p>
+
+    </div>
+
+  </section>
+
+
+  <!-- PAGE 4 : QUESTION 3 + FINAL GIFT -->
+
+  <section id="page4" class="page">
+
+    <div class="question">
+
+      <div id="question3">
+
+        <h2>One last question, Puppy... ♡</h2>
+
+        <p>
+          Why do you think RuiRui made this little gift for you?
+        </p>
+
+        <button class="answer-button" onclick="answer3(1)">
+          🌸 Because she wanted to make something cute.
+        </button>
+
+        <button class="answer-button" onclick="answer3(2)">
+          ✨ Because she wanted to surprise you.
+        </button>
+
+        <button class="answer-button" onclick="answer3(3)">
+          🎀 Because she wanted to make something by herself.
+        </button>
+
+        <button class="answer-button" onclick="answer3(4)">
+          ❤️ All of the above.
+        </button>
+
+        <p id="result3" class="feedback"></p>
+
+      </div>
+
+
+      <!-- THE REAL GIFT -->
+
+      <div id="finalMessage">
+
+        <div class="bouquet" id="bouquet"></div>
+
+        <div class="final-heart">❤️</div>
+
+        <h2>Happy Qixi, Puppy ♡</h2>
+
+        <p class="final-text">
+          I don't know how to code.<br>
+          I just wanted to make something for you.<br><br>
+          So I tried. ❤️
+        </p>
+
+        <p class="small-message">
+          And now you have your own little corner of the internet.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <script>
+
+    let giftOpened = false;
+
+
+    /* Switch pages */
+
+    function showPage(pageNumber) {
+
+      document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+      });
+
+      document
+        .getElementById("page" + pageNumber)
+        .classList.add("active");
+
+    }
+
+
+    /* Open the gift */
+
+    function openGift() {
+
+      showPage(2);
+
+    }
+
+
+    /* Question 1 */
+
+    function answer1(choice) {
+
+      const result =
+        document.getElementById("result1");
+
+      if (choice === 3) {
+
+        result.textContent =
+          "You found it! But the roses were only the beginning. ♡";
+
+        setTimeout(() => {
+          showPage(3);
+        }, 1200);
+
+      } else {
+
+        result.textContent =
+          "Hmm... RuiRui is thinking about that answer. Try again? ^ ^";
+
+      }
+
+    }
+
+
+    /* Question 2 */
+
+    function answer2(choice) {
+
+      const result =
+        document.getElementById("result2");
+
+      if (choice === 4) {
+
+        result.textContent =
+          "Exactly! You are getting closer... ♡";
+
+        setTimeout(() => {
+          showPage(4);
+        }, 1200);
+
+      } else {
+
+        result.textContent =
+          "Not quite, Puppy. Look a little closer. ^ ^";
+
+      }
+
+    }
+
+
+    /* Question 3 */
+
+    function answer3(choice) {
+
+      const result =
+        document.getElementById("result3");
+
+      if (choice === 4) {
+
+        result.textContent =
+          "You got it. ♡";
+
+        setTimeout(() => {
+
+          document
+            .getElementById("question3")
+            .style.display = "none";
+
+          document
+            .getElementById("finalMessage")
+            .style.display = "block";
+
+          growBouquet();
+
+          createStars();
+
+        }, 1000);
+
+      } else {
+
+        result.textContent =
+          "Hmm... Think about it, Puppy. ^ ^";
+
+      }
+
+    }
+
+
+    /* Grow the heart-shaped bouquet */
+
+    function growBouquet() {
+
+      if (giftOpened) return;
+
+      giftOpened = true;
+
+      const bouquet =
+        document.getElementById("bouquet");
+
+
+      const positions = [
+
+        { x: 82,  y: 25,  size: 48 },
+        { x: 132, y: 38,  size: 42 },
+        { x: 182, y: 25,  size: 48 },
+
+        { x: 52,  y: 55,  size: 46 },
+        { x: 92,  y: 55,  size: 34 },
+        { x: 172, y: 55,  size: 34 },
+        { x: 212, y: 55,  size: 46 },
+
+        { x: 38,  y: 90,  size: 44 },
+        { x: 78,  y: 90,  size: 32 },
+        { x: 188, y: 90,  size: 32 },
+        { x: 228, y: 90,  size: 44 },
+
+        { x: 55,  y: 125, size: 42 },
+        { x: 205, y: 125, size: 42 },
+
+        { x: 78,  y: 160, size: 40 },
+        { x: 182, y: 160, size: 40 },
+
+        { x: 103, y: 195, size: 38 },
+        { x: 157, y: 195, size: 38 },
+
+        { x: 130, y: 225, size: 42 }
+
+      ];
+
+
+      positions.forEach((position, index) => {
+
+        const flower =
+          document.createElement("div");
+
+        flower.className = "flower";
+
+        flower.textContent = "🌹";
+
+        flower.style.left =
+          position.x + "px";
+
+        flower.style.top =
+          position.y + "px";
+
+        flower.style.fontSize =
+          position.size + "px";
+
+        flower.style.animationDelay =
+          index * 0.15 + "s";
+
+        bouquet.appendChild(flower);
+
+      });
+
+    }
+
+
+    /* Final little stars */
+
+    function createStars() {
+
+      const symbols = [
+        "✦",
+        "✧",
+        "⋆",
+        "♡"
+      ];
+
+      for (let i = 0; i < 18; i++) {
+
+        const star =
+          document.createElement("div");
+
+        star.className = "star";
+
+        star.textContent =
+          symbols[
+            Math.floor(
+              Math.random() * symbols.length
+            )
+          ];
+
+        star.style.left =
+          Math.random() * 100 + "vw";
+
+        star.style.animationDelay =
+          Math.random() * 3 + "s";
+
+        star.style.fontSize =
+          10 + Math.random() * 12 + "px";
+
+        document.body.appendChild(star);
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
